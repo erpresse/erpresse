@@ -1,6 +1,11 @@
 name: Profile Contributions
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/profile-contributions.yml'
+      - 'frame.py'
   schedule:
     - cron: "18 3 * * *"
   workflow_dispatch:
@@ -19,6 +24,15 @@ jobs:
           outputs: |
             dist/github-snake.svg
             dist/github-snake-dark.svg?palette=github-dark
+
+      - name: Check out profile artwork
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          path: profile
+
+      - name: Style the contribution calendar
+        run: python3 profile/frame.py
 
       - name: Publish contribution animation
         uses: crazy-max/ghaction-github-pages@v4
