@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" width="1000" height="320">
-<title>erpresse · Crypto trader</title>
+<title>erpresse</title>
 <defs>
 <radialGradient id="sky" cx="76%" cy="53%" r="65%"><stop stop-color="#b51d37"/><stop offset=".37" stop-color="#580e26"/><stop offset=".72" stop-color="#1b0a16"/><stop offset="1" stop-color="#0d0810"/></radialGradient>
 <linearGradient id="moon" x2="0" y2="1"><stop stop-color="#ffb38e"/><stop offset=".6" stop-color="#ff4351"/><stop offset="1" stop-color="#bd0b37"/></linearGradient>
@@ -31,7 +31,7 @@
 <circle cx="635" cy="70" r="0.9" opacity=".5"/>
 <circle cx="749" cy="200" r="0.5" opacity=".3"/>
 <circle cx="692" cy="56" r="0.6" opacity=".2"/>
-<circle cx="862" cy="156" r="0.8" opacity=".8"/>
+<circle cx="862" cy="179" r="0.8" opacity=".8"/>
 <circle cx="323" cy="25" r="0.5" opacity=".5"/>
 <circle cx="859" cy="128" r="0.9" opacity=".5"/>
 <circle cx="76" cy="43" r="1.1" opacity=".7"/>
@@ -245,7 +245,6 @@
 <path stroke="#88203e" d="M649 233V259M647 239h4V243h-4Z" fill="#88203e"/>
 </g>
 <g fill="#fff1e5">
-<text x="60" y="156" font-family="Georgia,Times New Roman,serif" font-size="119" font-style="italic" letter-spacing="-6">erpresse</text>
-<text x="69" y="216" font-family="Consolas,monospace" font-size="24" letter-spacing="6">CRYPTO TRADER</text>
-<path stroke="#e54358" d="M68 76H190M213 76H335"/><use href="#star" x="202" y="76" fill="#ff5061"/>
+<text x="60" y="179" font-family="Georgia,Times New Roman,serif" font-size="119" font-style="italic" letter-spacing="-6">erpresse</text>
+<path stroke="#e54358" d="M68 90H190M213 90H335"/><use href="#star" x="202" y="90" fill="#ff5061"/>
 </g></svg>
