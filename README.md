@@ -1,1 +1,1 @@
-<a href="https://github.com/erpresse?tab=overview#contributions"><img src="./dusk.svg" width="100%" alt="erpresse"><br><img src="https://raw.githubusercontent.com/erpresse/erpresse/refs/heads/output/activity.svg" width="100%" alt="Contribution calendar for the past year"></a>
+<a href="https://github.com/erpresse?tab=overview#contributions"><img src="./dusk.svg" width="100%" alt="erpresse"><br><img src="https://raw.githubusercontent.com/erpresse/erpresse/output/activity.svg" width="100%" alt="Contribution calendar for the past year"></a>
