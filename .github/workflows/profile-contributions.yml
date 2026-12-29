@@ -1,43 +1,41 @@
 name: Profile Contributions
-
 on:
+  schedule:
+    - cron: "18 */3 * * *"
+  workflow_dispatch:
   push:
     branches: [main]
-    paths:
-      - '.github/workflows/profile-contributions.yml'
-      - 'frame.py'
-  schedule:
-    - cron: "18 3 * * *"
-  workflow_dispatch:
-
 permissions:
-  contents: write
-
+  contents: read
+concurrency: profile-calendar
 jobs:
   generate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
-      - name: Generate contribution snake
-        uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg
-            dist/github-snake-dark.svg?palette=github-dark
-
-      - name: Check out profile artwork
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-          path: profile
-
-      - name: Style the contribution calendar
-        run: python3 profile/frame.py
-
-      - name: Publish contribution animation
+      - name: Render GitHub calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          gh api graphql -f login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login:String!) {
+              user(login:$login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { date contributionCount contributionLevel } }
+                  }
+                }
+              }
+            }' | python3 frame.py
+      - name: Publish calendar
         uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
