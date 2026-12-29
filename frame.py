@@ -19,6 +19,28 @@ public_at_capture = 26
 palette = ["#201d31", "#9d385d", "#ec587c", "#ff947f", "#ffdbab"]
 scale = ["NONE","FIRST_QUARTILE","SECOND_QUARTILE","THIRD_QUARTILE","FOURTH_QUARTILE"]
 
+# Outlined Outfit glyphs keep labels aligned in SVG image viewers.
+glyphs = json.loads(Path(__file__).with_name("letters.json").read_text())
+
+def label(value, x, center, height, color, tracking=1, anchor="left"):
+    value = value.upper()
+    scale = height / glyphs["H"][1][3]
+    pen = -glyphs[value[0]][1][0]
+    paths = []
+    for char in value:
+        advance, bounds, shape = glyphs[char]
+        if shape:
+            paths.append(f'<path transform="translate({pen:.1f})" d="{shape}"/>')
+        right = pen + bounds[2]
+        pen += advance + tracking / scale
+    width = right * scale
+    if anchor == "right":
+        x -= width
+    if anchor == "center":
+        x -= width/2
+    transform = f"translate({x:.2f} {center+height/2}) scale({scale:.7f} -{scale:.7f})"
+    return f'<g fill="{color}" transform="{transform}"><title>{value}</title>{"".join(paths)}</g>',width
+
 def render(calendar):
     days = sorted((date.fromisoformat(d["date"]), int(d["contributionCount"]), scale.index(d["contributionLevel"]))
                   for week in calendar["weeks"] for d in week["contributionDays"])
@@ -44,6 +66,11 @@ def render(calendar):
     cols = (len(days)+offset+6)//7
     pad = (1000-cols*17)//2
     latest = f"{max(active):%d %b %Y}" if active else ""
+    number, caption = heading.split(" ",1)
+    left = pad+2
+    number_svg, number_width = label(number,left,35,27,"#ffaba8",0.6)
+    caption_svg,_ = label(caption,left+number_width+14,35,17,"#fff1df",1.9)
+    date_svg,_ = label("LAST ACTIVE   "+latest,1000-left,35,15,"#f1dce4",1.4,"right") if latest else ("",0)
     out = [f"""<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="250" viewBox="0 0 1000 250">
 <title>{heading} through {end}</title>
 <style>
@@ -58,21 +85,19 @@ def render(calendar):
 <rect width="1000" height="250" fill="#090a15"/>
 <path stroke="#413047" d="M{pad} 0H{1000-pad}"/>
 <rect class="beam" x="378" y="0" width="244" height="2" fill="url(#shine)"/>
-<text x="{pad}" y="44" font-family="Georgia,serif" font-size="32" fill="#fff1df">{heading}</text>
-<text x="{1000-pad}" y="43" text-anchor="end" font-family="monospace" font-size="18" letter-spacing="1" fill="#ffaba8">LAST ACTIVE  {latest.upper()}</text>
-<g font-family="monospace" font-size="18" fill="#c6b6cb">"""]
+{number_svg}{caption_svg}{date_svg}"""]
     for i,(day,count,level) in enumerate(days,offset):
         col,row=divmod(i,7)
         x,y=pad+col*17+2,68+row*17
         if day.day == 1 and x < 1000-pad-33:
-            out.append(f'<text x="{x}" y="218">{day:%b}</text>')
+            out.append(label(day.strftime("%b"),x,214,13,"#c6b6cb",1.2)[0])
         if use_snapshot and day in covered:
             level=baseline[day]
         out.append(f'<rect x="{x}" y="{y}" width="13" height="13" rx="3" fill="{palette[level]}"><title>{day}</title></rect>')
         if level:
             delay=6-col*4/cols
             out.append(f'<rect class="halo" opacity="0" style="animation-delay:-{delay:.2f}s" x="{x-1}" y="{y-1}" width="15" height="15" rx="4" fill="none" stroke="#ffe0bf" stroke-width="1.5"/>')
-    out.append('</g></svg>')
+    out.append('</svg>')
     svg="\n".join(out)
     ElementTree.fromstring(svg)
     return svg

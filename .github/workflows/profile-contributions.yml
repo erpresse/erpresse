@@ -1,7 +1,7 @@
 name: Profile Contributions
 on:
   schedule:
-    - cron: "18 */3 * * *"
+    - cron: "18 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
